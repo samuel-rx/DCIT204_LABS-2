@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class FindMaximum {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the number of elements in the array: ");
+        int size = scanner.nextInt();
+
+        int[] numbers = new int[size];
+
+        for (int i = 0; i < size; i++) {
+            System.out.print("Enter element at index " + i + ": ");
+            numbers[i] = scanner.nextInt();
+        }
+
+        int maxValue = numbers[0];
+        int maxIndex = 0;
+
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] > maxValue) {
+                maxValue = numbers[i];
+                maxIndex = i;
+            }
+        }
+
+        System.out.println("\n--- Results ---");
+        System.out.println("Array: " + arrayToString(numbers));
+        System.out.println("Maximum Value: " + maxValue);
+        System.out.println("Found at Index: " + maxIndex);
+
+        scanner.close();
+    }
+
+    private static String arrayToString(int[] arr) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < arr.length; i++) {
+            sb.append(arr[i]);
+            if (i < arr.length - 1) sb.append(", ");
+        }
+        sb.append("]");
+        return sb.toString();
+    }
+}
